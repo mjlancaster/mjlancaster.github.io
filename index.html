@@ -42,8 +42,17 @@
     padding-top: 88px; padding-bottom: 64px;
     border-bottom: 1px solid var(--rule);
   }
+  .name { display: flex; align-items: flex-end; gap: 28px; margin-bottom: 28px; }
+  .headshot {
+    flex: none;
+    width: 148px;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--rule);
+  }
   .intro h1 {
-    margin: 0 0 24px;
+    margin: 0;
     font-size: clamp(44px, 7vw, 80px);
     line-height: 0.98;
     font-weight: 700;
@@ -148,6 +157,8 @@
     .thumb { max-width: 420px; }
     .category { padding-top: 56px; }
     .cat-head h2 { font-size: 27px; }
+    .name { gap: 18px; }
+    .headshot { width: 104px; }
   }
 </style>
 </head>
@@ -156,7 +167,10 @@
 <header class="wrap">
 <div class="intro">
   <div>
-    <h1>Mark J. Lancaster</h1>
+      <div class="name">
+      <img class="headshot" src="img/headshot.jpg" alt="Portrait of Mark J. Lancaster" width="429" height="600">
+      <h1>Mark J. Lancaster</h1>
+    </div>
     <p class="lede">
       I'm an electrical and computer engineering student at Princeton who builds hardware for
       quantum computers: optics, lasers, and the control electronics around them. My current
