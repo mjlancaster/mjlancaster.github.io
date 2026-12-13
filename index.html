@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mark J. Lancaster</title>
+<base target="_blank">
 <meta name="description" content="Mark J. Lancaster: electrical and computer engineering at Princeton. Hardware engineering and quantum hardware projects.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,9 +43,18 @@
     padding-top: 88px; padding-bottom: 64px;
     border-bottom: 1px solid var(--rule);
   }
+  .name { display: flex; align-items: flex-end; gap: 28px; margin-bottom: 28px; }
+  .headshot {
+    flex: none;
+    width: 210px;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--rule);
+  }
   .intro h1 {
-    margin: 0 0 24px;
-    font-size: clamp(44px, 7vw, 80px);
+    margin: 0;
+    font-size: clamp(34px, 4.6vw, 56px);
     line-height: 0.98;
     font-weight: 700;
     letter-spacing: -0.035em;
@@ -148,6 +158,8 @@
     .thumb { max-width: 420px; }
     .category { padding-top: 56px; }
     .cat-head h2 { font-size: 27px; }
+    .name { gap: 18px; }
+    .headshot { width: 132px; }
   }
 </style>
 </head>
@@ -156,7 +168,10 @@
 <header class="wrap">
 <div class="intro">
   <div>
-    <h1>Mark J. Lancaster</h1>
+      <div class="name">
+      <img class="headshot" src="img/headshot.jpg" alt="Portrait of Mark J. Lancaster" width="429" height="600">
+      <h1>Mark J. Lancaster</h1>
+    </div>
     <p class="lede">
       I'm an electrical and computer engineering student at Princeton who builds hardware for
       quantum computers: optics, lasers, and the control electronics around them. My current
@@ -164,7 +179,7 @@
     </p>
     <ul class="links">
       <li><a class="primary" href="Lancaster_CV.pdf">View my CV</a></li>
-      <li><a href="mailto:mlancaster@princeton.edu">mlancaster@princeton.edu</a></li>
+      <li><a target="_self" href="mailto:mlancaster@princeton.edu">mlancaster@princeton.edu</a></li>
       <li><a href="https://www.linkedin.com/in/mark-j-lancaster">LinkedIn</a></li>
       <li><a href="https://github.com/mjlancaster">GitHub</a></li>
     </ul>
@@ -362,7 +377,7 @@
 </main>
 
 <footer class="wrap">
-  <p>Mark J. Lancaster &mdash; <a href="mailto:mlancaster@princeton.edu">mlancaster@princeton.edu</a></p>
+  <p>Mark J. Lancaster &mdash; <a target="_self" href="mailto:mlancaster@princeton.edu">mlancaster@princeton.edu</a></p>
 </footer>
 
 </body>
