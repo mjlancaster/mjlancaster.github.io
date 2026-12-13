@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mark J. Lancaster</title>
+<meta name="description" content="Mark J. Lancaster: electrical and computer engineering at Princeton. Hardware engineering and quantum hardware projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f3f5f4;
+    --ink: #15202b;
+    --muted: #56616c;
+    --rule: #d3dad8;
+    --hw: #1e6b4f;      /* solder-mask green */
+    --qu: #5b45c9;      /* 399 nm violet */
+    --accent: var(--ink);
+    --measure: 64ch;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 17px/1.6 "Schibsted Grotesk", system-ui, sans-serif;
+  }
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  img { display: block; max-width: 100%; height: auto; }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding-left: 28px; padding-right: 28px; }
+
+  /* ---------- Intro ---------- */
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 56px;
+    padding-top: 88px; padding-bottom: 64px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .intro h1 {
+    margin: 0 0 24px;
+    font-size: clamp(44px, 7vw, 80px);
+    line-height: 0.98;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+  }
+  .intro .lede { margin: 0; max-width: 46ch; font-size: 19px; color: var(--ink); }
+  .links { display: flex; flex-wrap: wrap; gap: 10px 12px; margin: 28px 0 0; padding: 0; list-style: none; }
+  .links a {
+    display: inline-block;
+    padding: 8px 14px;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 15px;
+    line-height: 1.2;
+  }
+  .links a:hover { background: var(--ink); color: var(--paper); }
+  .links a.primary { background: var(--ink); color: var(--paper); }
+  .links a.primary:hover { background: transparent; color: var(--ink); }
+
+  .facts { margin: 6px 0 0; display: grid; gap: 18px; align-content: start; }
+  .facts div { border-top: 1px solid var(--rule); padding-top: 12px; }
+  .facts dt { font-size: 14px; color: var(--muted); margin-bottom: 2px; }
+  .facts dd { margin: 0; font-size: 16px; line-height: 1.45; }
+
+  /* ---------- Category sections ---------- */
+  .category { padding: 72px 0 24px; }
+  .category.hardware { --accent: var(--hw); }
+  .category.quantum  { --accent: var(--qu); }
+  .cat-head { display: grid; grid-template-columns: 6px 1fr; gap: 0 18px; margin-bottom: 40px; }
+  .cat-head::before { content: ""; grid-row: span 2; background: var(--accent); border-radius: 3px; }
+  .cat-head h2 { margin: 0; font-size: 32px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 700; }
+  .cat-head p { margin: 4px 0 0; color: var(--muted); max-width: var(--measure); }
+
+  /* ---------- Featured project ---------- */
+  .featured {
+    display: grid;
+    grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+    gap: 48px;
+    padding: 36px;
+    margin-bottom: 24px;
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+  }
+  .video {
+    position: relative;
+    aspect-ratio: 9 / 16;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--ink);
+  }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .featured h3 { margin: 0 0 6px; font-size: clamp(28px, 3.4vw, 38px); line-height: 1.1; letter-spacing: -0.025em; }
+  .featured .body { display: flex; flex-direction: column; }
+  .featured .desc { max-width: 56ch; }
+  .featured .desc p { margin: 0 0 14px; }
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 0 24px; }
+  .gallery img { aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; width: 100%; }
+  .featured .actions { margin-top: auto; }
+
+  /* ---------- Project rows ---------- */
+  .projects { list-style: none; margin: 0; padding: 0; }
+  .project {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 32px;
+    padding: 28px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .project:last-child { border-bottom: 1px solid var(--rule); }
+  .thumb {
+    display: block;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    background: #fff;
+    align-self: start;
+  }
+  .thumb img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+  .project h3 { margin: 0 0 2px; font-size: 22px; line-height: 1.25; letter-spacing: -0.01em; }
+  .meta { margin: 0 0 10px; font-size: 15px; color: var(--muted); }
+  .project .desc { margin: 0 0 12px; max-width: var(--measure); }
+  .actions { display: flex; flex-wrap: wrap; gap: 6px 22px; font-weight: 500; font-size: 16px; }
+  .actions .size { font-weight: 400; color: var(--muted); }
+
+  /* ---------- Footer ---------- */
+  footer { padding: 64px 0 80px; color: var(--muted); font-size: 15px; }
+  footer p { margin: 0; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 860px) {
+    .intro { grid-template-columns: 1fr; gap: 36px; padding-top: 56px; }
+    .featured { grid-template-columns: 1fr; padding: 22px; gap: 28px; }
+    .video { max-width: 300px; width: 100%; margin: 0 auto; }
+  }
+  @media (max-width: 620px) {
+    body { font-size: 16px; }
+    .wrap { padding-left: 20px; padding-right: 20px; }
+    .project { grid-template-columns: 1fr; gap: 16px; }
+    .thumb { max-width: 420px; }
+    .category { padding-top: 56px; }
+    .cat-head h2 { font-size: 27px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+<div class="intro">
+  <div>
+    <h1>Mark J. Lancaster</h1>
+    <p class="lede">
+      I'm an electrical and computer engineering student at Princeton who builds hardware for
+      quantum computers: optics, lasers, and the control electronics around them. My current
+      research is on neutral-atom quantum computing with ytterbium in Jeff Thompson's lab.
+    </p>
+    <ul class="links">
+      <li><a class="primary" href="Lancaster_CV.pdf">View my CV</a></li>
+      <li><a href="mailto:mlancaster@princeton.edu">mlancaster@princeton.edu</a></li>
+      <li><a href="https://www.linkedin.com/in/mark-j-lancaster">LinkedIn</a></li>
+      <li><a href="https://github.com/mjlancaster">GitHub</a></li>
+    </ul>
+  </div>
+
+  <dl class="facts">
+    <div>
+      <dt>Education</dt>
+      <dd>B.S.E. in Electrical and Computer Engineering, Princeton University, expected May 2027</dd>
+    </div>
+    <div>
+      <dt>Research</dt>
+      <dd>Senior thesis in the Thompson Lab: acoustically tunable metasurfaces for optical tweezers in ytterbium neutral-atom quantum computing</dd>
+    </div>
+    <div>
+      <dt>Industry</dt>
+      <dd>Quantum hardware intern at Logiqal (2026) and SDT Inc. in Seoul (2025)</dd>
+    </div>
+    <div>
+      <dt>Languages</dt>
+      <dd>English, Korean, Spanish</dd>
+    </div>
+  </dl>
+</div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ HARDWARE ENGINEERING ============ -->
+  <section class="category hardware" id="hardware" aria-labelledby="hw-title">
+    <div class="cat-head">
+      <h2 id="hw-title">Hardware engineering</h2>
+      <p>Circuits, microcontrollers, mechanisms, and a chip fabricated by hand.</p>
+    </div>
+
+    <article class="featured" id="piano-robot">
+      <div class="video">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/jz9QhaGL3WI?rel=0"
+          title="Piano-playing robot performing Smooth Criminal (live demo)"
+          loading="lazy"
+          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen></iframe>
+      </div>
+      <div class="body">
+        <h3>An autonomous piano-playing robot</h3>
+        <p class="meta">ECE 302, Robotic and Autonomous Systems, with Christian Ganter. Fall 2025</p>
+        <div class="desc">
+          <p>
+            A robot that plays a tabletop keyboard from sheet music. A row of magnetic solenoids
+            rides on a drawer slide salvaged from a filing cabinet, pulled along the keys by a
+            12&nbsp;V DC motor through an H-bridge.
+          </p>
+          <p>
+            A Raspberry Pi tracks where the carriage sits by reading a color-coded strip with a
+            color sensor, using single error correction to recover from misreads. The video shows
+            the live demo of &ldquo;Smooth Criminal.&rdquo;
+          </p>
+        </div>
+        <div class="gallery">
+          <img src="img/piano.jpg" alt="The full robot mounted over a keyboard" width="960" height="720" loading="lazy" decoding="async">
+          <img src="img/piano-carriage.jpg" alt="Solenoid carriage on the drawer slide with the color strip" width="960" height="720" loading="lazy" decoding="async">
+          <img src="img/piano-board.jpg" alt="Stacked MOSFET and motor protection boards" width="960" height="720" loading="lazy" decoding="async">
+        </div>
+        <div class="actions">
+          <a href="reports/Lancaster_Robotics_WriteUp.pdf">Read the write-up <span class="size">(PDF, 53 pages)</span></a>
+          <a href="https://youtube.com/shorts/jz9QhaGL3WI">Watch on YouTube</a>
+        </div>
+      </div>
+    </article>
+
+    <ol class="projects">
+      <li class="project">
+        <a class="thumb" href="reports/Lancaster_ControlReadoutHardware_WriteUp.pdf" tabindex="-1" aria-hidden="true">
+          <img src="img/readout.jpg" alt="" width="960" height="720" loading="lazy" decoding="async">
+        </a>
+        <div>
+          <h3>Control and readout platform for a photonic reservoir computer</h3>
+          <p class="meta">Junior independent work, Gmachl Lab. Fall 2025</p>
+          <p class="desc">
+            A Teensy-based board that drives LEDs and reads photodiodes, standing in for the
+            semiconductor lasers and detectors of an on-chip photonic neural network. I redesigned
+            the original proof-of-concept board and wrote a batching scheme that more than doubled
+            its sample rate.
+          </p>
+          <div class="actions">
+            <a href="reports/Lancaster_ControlReadoutHardware_WriteUp.pdf">Read the write-up <span class="size">(PDF, 25 pages)</span></a>
+            <a href="https://github.com/mjlancaster/RC_control_readout">Code on GitHub</a>
+          </div>
+        </div>
+      </li>
+
+      <li class="project">
+        <a class="thumb" href="reports/Lancaster_CMOSCharacterization_WriteUp.pdf" tabindex="-1" aria-hidden="true">
+          <img src="img/cmos.jpg" alt="" width="960" height="720" loading="lazy" decoding="async">
+        </a>
+        <div>
+          <h3>Fabricating and characterizing a CMOS chip</h3>
+          <p class="meta">ECE 308, Electronic and Photonic Devices. Fall 2024</p>
+          <p class="desc">
+            I fabricated a silicon chip in the Princeton cleanroom, then measured its photodetectors
+            (response speed and capacitance) and solar cells (quantum efficiency and fill factor),
+            with and without an anti-reflective coating.
+          </p>
+          <div class="actions">
+            <a href="reports/Lancaster_CMOSCharacterization_WriteUp.pdf">Read the write-up <span class="size">(PDF, 17 pages)</span></a>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ============ QUANTUM ============ -->
+  <section class="category quantum" id="quantum" aria-labelledby="qu-title">
+    <div class="cat-head">
+      <h2 id="qu-title">Quantum</h2>
+      <p>Optical layouts for neutral atoms, and experiments on spin and photonic qubits.</p>
+    </div>
+
+    <ol class="projects">
+      <li class="project">
+        <a class="thumb" href="reports/Lancaster_NMRBenchmarking_WriteUp.pdf" tabindex="-1" aria-hidden="true">
+          <img src="img/nmr.jpg" alt="" width="960" height="720" loading="lazy" decoding="async">
+        </a>
+        <div>
+          <h3>Randomized benchmarking of nuclear spin qubits with NMR</h3>
+          <p class="meta">ECE 457 final project, with Christian Ganter and Shail Patel. May 2026</p>
+          <p class="desc">
+            We treated the proton spins in a mineral-oil sample as a single qubit, calibrated its
+            &pi; and &pi;/2 pulses, measured T<sub>1</sub>, and found single-gate fidelity from how
+            the signal decays over long sequences of random Clifford gates.
+          </p>
+          <div class="actions">
+            <a href="reports/Lancaster_NMRBenchmarking_WriteUp.pdf">Read the write-up <span class="size">(PDF, 21 pages)</span></a>
+          </div>
+        </div>
+      </li>
+
+      <li class="project">
+        <a class="thumb" href="reports/Lancaster_NVCenters_WriteUp.pdf" tabindex="-1" aria-hidden="true">
+          <img src="img/nv.jpg" alt="" width="960" height="720" loading="lazy" decoding="async">
+        </a>
+        <div>
+          <h3>Experiments with nitrogen-vacancy centers in diamond</h3>
+          <p class="meta">ECE 457, with Christian Ganter and Shail Patel. April 2026</p>
+          <p class="desc">
+            Located single NV centers with confocal scans, then ran ODMR, Rabi, Ramsey, and Hahn echo
+            sequences to extract the &pi; time, T<sub>2</sub>* and T<sub>2</sub>.
+          </p>
+          <div class="actions">
+            <a href="reports/Lancaster_NVCenters_WriteUp.pdf">Read the write-up <span class="size">(PDF, 11 pages)</span></a>
+          </div>
+        </div>
+      </li>
+
+      <li class="project">
+        <a class="thumb" href="reports/Lancaster_CodeToCAD_WriteUp.pdf" tabindex="-1" aria-hidden="true">
+          <img src="img/codetocad.jpg" alt="" width="960" height="720" loading="lazy" decoding="async">
+        </a>
+        <div>
+          <h3>Code-to-CAD optical layouts for neutral-atom quantum computing</h3>
+          <p class="meta">Junior independent work, Thompson Lab. April 2026</p>
+          <p class="desc">
+            Instead of aligning dozens of post-mounted optics by hand, the laser layout is written in
+            Python with the code-to-CAD library PyOpticL and fabricated as one custom baseplate. I
+            added tooling to PyOpticL and showed that 3D-printed and machined aluminum baseplates
+            are accurate enough for easy alignment.
+          </p>
+          <div class="actions">
+            <a href="reports/Lancaster_CodeToCAD_WriteUp.pdf">Read the write-up <span class="size">(PDF, 20 pages)</span></a>
+            <a href="https://github.com/mjlancaster/PyOpticL_Additions">Code on GitHub</a>
+          </div>
+        </div>
+      </li>
+
+      <li class="project">
+        <a class="thumb" href="reports/Lancaster_PhotonicQubits_WriteUp.pdf" tabindex="-1" aria-hidden="true">
+          <img src="img/photonic.jpg" alt="" width="960" height="720" loading="lazy" decoding="async">
+        </a>
+        <div>
+          <h3>Bell state entanglement of photonic qubits</h3>
+          <p class="meta">ECE 457, with Christian Ganter and Shail Patel. February 2026</p>
+          <p class="desc">
+            Generated polarization-entangled photon pairs by spontaneous parametric downconversion
+            in free space, then reconstructed the two-qubit state with quantum state tomography.
+          </p>
+          <div class="actions">
+            <a href="reports/Lancaster_PhotonicQubits_WriteUp.pdf">Read the write-up <span class="size">(PDF, 8 pages)</span></a>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Mark J. Lancaster &mdash; <a href="mailto:mlancaster@princeton.edu">mlancaster@princeton.edu</a></p>
+</footer>
+
+</body>
+</html>
